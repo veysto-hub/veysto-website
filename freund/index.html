@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Du wurdest zu veysto eingeladen">
+<meta property="og:description" content="Finde alles wieder: Kisten, Keller und Umzug mit Foto-KI und QR-Etiketten. Mit dem Code bekommt ihr beide 1 Monat Premium.">
+<meta property="og:image" content="https://veysto.com/assets/icon.svg">
+<title>veysto. – Einladung</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.auth{max-width:460px;margin:8vh auto 0;text-align:left}
+.auth .card{padding:30px}
+.auth h1{font-size:clamp(30px,6vw,40px);margin:10px 0 12px}
+.auth p{color:var(--muted);margin:0 0 22px}
+.auth .btn{width:100%;justify-content:center}
+.auth small{display:block;color:var(--muted);margin-top:16px;font-size:14px}
+.code{font-size:34px;font-weight:800;letter-spacing:.22em;text-align:center;padding:16px;border:1.5px dashed currentColor;border-radius:18px;margin:0 0 22px;opacity:.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="../"><img src="../assets/icon.svg" alt=""><span>veysto<b>.</b></span></a></header>
+<main class="auth">
+ <div class="card">
+  <span class="eyebrow">Einladung</span>
+  <h1 id="title">Du wurdest zu veysto eingeladen</h1>
+  <p id="text">Mit veysto weißt du immer, was in welcher Kiste liegt. Lade die App und erfasse 5 Dinge – dann bekommt ihr beide 1 Monat Premium geschenkt.</p>
+  <div class="code" id="code" aria-label="Einladungscode"></div>
+  <a class="btn primary" id="open" href="#">Bei Google Play laden</a>
+  <small id="hint">App schon installiert? Öffne veysto → Werkzeuge → Freunde einladen → „Du wurdest eingeladen? Code eingeben“ und tippe den Code ein.</small>
+ </div>
+</main>
+</div>
+<script>
+{
+  const q = new URLSearchParams(location.search), c = (q.get('c') || '').toUpperCase();
+  const btn = document.getElementById('open');
+  if (!/^[A-Z0-9]{4,12}$/.test(c)) {
+    document.getElementById('title').textContent = 'Einladung unvollständig';
+    document.getElementById('text').textContent = 'Dieser Einladungslink ist nicht vollständig. Bitte lass dir den Link noch einmal schicken.';
+    document.getElementById('code').remove(); btn.remove();
+  } else {
+    document.getElementById('code').textContent = c;
+    btn.href = 'https://play.google.com/store/apps/details?id=com.veysto.app&referrer=' + encodeURIComponent('code=' + c);
+    if (!/Android/i.test(navigator.userAgent)) {
+      document.getElementById('hint').textContent = 'veysto gibt es bisher für Android. Eine iPhone-Version ist geplant – öffne die Einladung bis dahin auf einem Android-Handy.';
+    }
+  }
+}
+</script>
+</body>
+</html>
