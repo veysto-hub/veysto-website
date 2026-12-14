@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>veysto. – App laden</title>
+<meta name="description" content="veysto kostenlos im Google Play Store laden.">
+<meta name="theme-color" content="#0d1119">
+<meta property="og:title" content="veysto. – Weniger suchen. Mehr finden.">
+<meta property="og:description" content="Die Inventar-App für Keller, Dachboden und Garage. Kostenlos im Play Store.">
+<meta property="og:image" content="https://veysto.com/assets/shelf-light.webp">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+(function () {
+  var play = 'https://play.google.com/store/apps/details?id=com.veysto.app';
+  var ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) {
+    // Öffnet die Play-Store-App direkt – auch aus In-App-Browsern wie Instagram.
+    location.href = 'intent://details?id=com.veysto.app#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+    setTimeout(function () { location.href = play; }, 1500);
+  } else if (!/iPhone|iPad|iPod/i.test(ua)) {
+    location.replace(play);
+  }
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="../"><img src="../assets/icon.svg" alt=""><span>veysto<b>.</b></span></a></header>
+<main class="auth">
+ <div class="card">
+  <span class="eyebrow">veysto App</span>
+  <h1>Weniger suchen. Mehr finden.</h1>
+  <p>Die Inventar-App für Keller, Dachboden und Garage – kostenlos und ohne Werbung.</p>
+  <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.veysto.app" rel="noopener">Im Play Store laden</a>
+  <small>Für Android. Bald auch für iPhone.</small>
+ </div>
+</main>
+</div>
+</body>
+</html>
