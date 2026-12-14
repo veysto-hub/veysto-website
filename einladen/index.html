@@ -30,7 +30,7 @@
   <p id="text">Du wurdest in einen gemeinsamen veysto-Haushalt eingeladen. Tippe auf den Knopf, melde dich in der App an und tritt bei – danach seht ihr alle denselben Bestand.</p>
   <a class="btn primary" id="open" href="#">In veysto öffnen</a>
   <a class="alt" id="alt" href="#" hidden>Klappt nicht? Hier tippen</a>
-  <small id="hint">veysto ist gerade in der Testphase für Android. Noch keine App? Schreib an <a href="mailto:kontakt@veysto.com?subject=Android-Alpha">kontakt@veysto.com</a>.</small>
+  <small id="hint">Noch keine App? <a href="https://play.google.com/store/apps/details?id=com.veysto.app" rel="noopener">veysto kostenlos im Play Store laden</a>.</small>
  </div>
 </main>
 </div>
@@ -41,7 +41,7 @@
   if (q.get('app') === 'missing') {
     document.getElementById('title').textContent = 'veysto ist nicht installiert';
     document.getElementById('text').textContent = 'Um dem Haushalt beizutreten, brauchst du die veysto-App auf deinem Android-Handy. Öffne die Einladung danach noch einmal.';
-    btn.remove();
+    btn.textContent = 'Im Play Store laden'; btn.href = 'https://play.google.com/store/apps/details?id=com.veysto.app';
   } else if (!/^[a-f0-9]{64}$/.test(t)) {
     document.getElementById('title').textContent = 'Einladung unvollständig';
     document.getElementById('text').textContent = 'Dieser Einladungslink ist nicht vollständig. Bitte lass dir den Link noch einmal schicken.';
